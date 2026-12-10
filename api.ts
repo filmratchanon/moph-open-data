@@ -1,1 +1,0 @@
-const url = 'https://opendata.moph.go.th/api/report_data';
