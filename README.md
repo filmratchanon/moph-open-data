@@ -1,18 +1,23 @@
 # MOPH Open Data
 
-A collection of Python scripts and a web-based dashboard for retrieving, processing, and visualizing public health data from the **Ministry of Public Health (MOPH), Thailand** through the MOPH Open Data API.
+A collection of Python scripts for retrieving, inspecting, and processing public health data from the **Ministry of Public Health (MOPH), Thailand** through the MOPH Open Data API.
 
 ## Features
 
-- Retrieve public health data from MOPH Open Data API.
-- Process population data.
+- Retrieve public health data using the MOPH Open Data API.
+- Inspect table schemas and column structures.
+- Retrieve and process population data.
 - Retrieve and process Outpatient Department (OPD) data.
-- Visualize public health data through an interactive dashboard.
+- Retrieve and process Body Mass Index (BMI) data.
 
 ## Technologies Used
 
 - Python
-- [MOPH Open Data API](https://opendata.moph.go.th/th/main)
+- MOPH Open Data API
+
+## API Endpoint
+
+- https://opendata.moph.go.th/api/report_data
 
 ## Dashboard Preview
 
