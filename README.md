@@ -12,9 +12,6 @@ A collection of Python scripts and a web-based dashboard for retrieving, process
 ## Technologies Used
 
 - Python
-- Next.js
-- JavaScript
-- Tailwind CSS
 - [MOPH Open Data API](https://opendata.moph.go.th/th/main)
 
 ## Dashboard Preview
