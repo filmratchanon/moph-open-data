@@ -22,5 +22,5 @@ A collection of Python scripts for retrieving, inspecting, and processing public
 ## Dashboard Preview
 
 <p align="center">
-  <img src="https://res.cloudinary.com/dpa96jvla/image/upload/v1796873427/%E0%B8%AA%E0%B8%81%E0%B8%A3%E0%B8%B5%E0%B8%99%E0%B8%8A%E0%B9%87%E0%B8%AD%E0%B8%95_2026-12-10_103008_uog6l8.png" width="100%" alt="MOPH Open Data Dashboard" />
+  <img src="https://res.cloudinary.com/dpa96jvla/image/upload/v1796975826/%E0%B8%AA%E0%B8%81%E0%B8%A3%E0%B8%B5%E0%B8%99%E0%B8%8A%E0%B9%87%E0%B8%AD%E0%B8%95_2026-12-11_145626_mkkfhx.png" width="100%" alt="MOPH Open Data Dashboard" />
 </p>
