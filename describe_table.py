@@ -1,70 +1,82 @@
-import json
 import unicodedata
 import requests
 
-url = "https://opendata.moph.go.th/api/report_data"
+host = "opendata" + ".moph.go.th"
+endpoint = "/api/report_schema"
+TABLE_NAME = "s_opd_all"
 
-payload = {
-    "tableName": "s_death_diag_sex_age",
-    "year": "2568",
-    "province": "62",
-    "type": "json",
-}
+full_url = f"https://{host}{endpoint}/{TABLE_NAME}"
+headers = {"accept": "*/*"}
 
 
 def pad_thai(text, width):
-  text = str(text)
+  text = str(text).replace("\n", " ").strip()
   visible_len = sum(
       1 for c in text if unicodedata.category(c) not in ("Mn", "Mc", "Me")
   )
   return text + " " * max(0, width - visible_len)
 
 
+print(f"⏳ กำลังดึง Schema จาก: {full_url} ...")
+
 try:
-  response = requests.post(url, json=payload)
+  response = requests.get(full_url, headers=headers, timeout=15)
   response.raise_for_status()
   data = response.json()
 
-  rows = []
-  if isinstance(data, list) and len(data) > 0:
-    rows = data
-  elif isinstance(data, dict) and "data" in data and len(data["data"]) > 0:
-    rows = data["data"]
+  schema_list = (
+      data
+      if isinstance(data, list)
+      else data.get("data", []) if isinstance(data, dict) else []
+  )
 
-  if rows:
-    sample_row = rows[0]
-    columns = list(sample_row.keys())
+  if not schema_list:
+    print(f"⚠️ ไม่พบข้อมูล Schema: {data}")
+    exit()
+
+  print(
+      f"\n✅ พบโครงสร้างตาราง '{TABLE_NAME}' ทั้งหมด {len(schema_list)} คอลัมน์:\n"
+  )
+
+  # กำหนดความกว้างช่องให้พอดีหน้าจอ Terminal (รวมกว้างประมาณ 98 ตัวอักษร)
+  border = (
+      "+"
+      + "-" * 6
+      + "+"
+      + "-" * 18
+      + "+"
+      + "-" * 10
+      + "+"
+      + "-" * 15
+      + "+"
+      + "-" * 45
+      + "+"
+  )
+  print(border)
+  print(
+      f"| {'ลำดับ':^4} | {pad_thai('COLUMN_NAME', 16)} |"
+      f" {pad_thai('NULL', 8)} | {pad_thai('TYPE', 13)} |"
+      f" {pad_thai('COLUMN_COMMENT', 43)} |"
+  )
+  print(border)
+
+  for idx, item in enumerate(schema_list, start=1):
+    col_name = str(item.get("COLUMN_NAME", "-")).strip()
+    is_null = str(item.get("IS_NULLABLE", "-")).strip()
+    col_type = str(item.get("COLUMN_TYPE", "-")).strip()
+    comment = str(item.get("COLUMN_COMMENT", "-")).replace("\n", " ").strip()
+
+    if len(col_name) > 15:
+      col_name = col_name[:14] + "…"
+    if len(comment) > 41:
+      comment = comment[:40] + "…"
 
     print(
-        f"\n✅ พบทั้งหมด {len(columns)} Columns (ดึงมา {len(rows):,} แถว)"
-        " โครงสร้างตารางดังนี้:\n"
+        f"| {idx:^4} | {pad_thai(col_name, 16)} | {is_null:^8} |"
+        f" {pad_thai(col_type, 13)} | {pad_thai(comment, 43)} |"
     )
 
-    # วาดหัวตาราง
-    border = "+" + "-" * 6 + "+" + "-" * 26 + "+" + "-" * 38 + "+"
-    print(border)
-    print(
-        f"| {'ลำดับ':^4} | {pad_thai('ชื่อคอลัมน์ (Column)', 24)} |"
-        f" {pad_thai('ตัวอย่างข้อมูล (แถวที่ 1)', 36)} |"
-    )
-    print(border)
-
-    # วาดข้อมูลทีละแถว
-    for idx, col in enumerate(columns, start=1):
-      val = str(sample_row.get(col, ""))
-      # ตัดข้อความถ้ายาวเกินช่องตาราง
-      if len(val) > 33:
-        val = val[:33] + "..."
-
-      col_str = pad_thai(col, 24)
-      val_str = pad_thai(val, 36)
-      print(f"| {idx:^4} | {col_str} | {val_str} |")
-
-    print(border + "\n")
-
-  else:
-    print("⚠️ ไม่พบข้อมูล API ตอบกลับมาดังนี้:")
-    print(json.dumps(data, indent=2, ensure_ascii=False))
+  print(border + "\n")
 
 except Exception as e:
   print(f"❌ เกิดข้อผิดพลาด: {e}")
